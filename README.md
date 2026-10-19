@@ -1,6 +1,6 @@
-# Back2U - Lost and Found Management System
+# Back2U — Lost & Found Management System (Python)
 
-Back2U is a comprehensive lost and found management system designed to help users report lost items, claim found items, and manage the resolution process efficiently. The system features a user-friendly web interface built with Flet and a robust backend API powered by Flask and MySQL.
+Back2U — Lost & Found Management System (Python): report lost items, claim found items, and manage resolutions.
 
 ## Features
 
@@ -190,7 +190,7 @@ back2u-python-mysql/
 │   │   ├── navbar.py            # Navigation component with theme toggle
 │   │   └── item_card.py         # Item display component
 │   ├── api_client.py            # API communication layer
-│   ├── main.py                  # Flet app entry point & routing
+│   │   ├── main.py              # Flet app entry point & routing
 │   └── requirements.txt
 ├── schema.sql                   # Database schema reference
 ├── TODO.md                      # Testing and remaining tasks
