@@ -1,210 +1,225 @@
-# Back2U — Lost & Found Management System (Python)
+# Back2U — Lost & Found Management System
 
-Back2U — Lost & Found Management System (Python): report lost items, claim found items, and manage resolutions.
+Back2U is a campus-focused lost-and-found platform that helps students and staff report missing items, browse found-item listings, submit ownership claims, and manage resolutions through an admin workflow.
+
+The application is built with a **Flet web interface**, a **Flask REST API**, and **MySQL**.
 
 ## Features
 
-- **User Authentication**: Secure login and signup with JWT-based authentication
-- **Item Reporting**: Users can report lost or found items with detailed descriptions, categories, and titles
-- **Public Item Listings**: Browse and search through reported items with filtering options
-- **Claim Management**: Users can claim items they believe are theirs
-- **Category Management**: Administrators can create, update, and delete item categories
-- **Admin Dashboard**: Administrators can verify claims, resolve cases, and manage categories
-- **Email Notifications**: Automated email notifications for claim updates and resolutions
-- **Responsive Design**: Modern, dark/light theme toggleable interface
+### For users
+- **Account registration and login** with bcrypt password hashing and JWT-based authentication.
+- **Browse listings** of lost and found items.
+- **Search and filter** listings by keyword and status.
+- **Report an item** with a title, description, category, and lost/found status.
+- **Submit a claim** with ownership-verification details.
+- **Password recovery** using an email OTP with a 15-minute validity window.
 
-## Tech Stack
+### For administrators
+- **Review pending claims** and approve or reject them.
+- **Resolve listings** when a claim is approved.
+- **Manage categories** by creating, listing, editing, and deleting them.
+- **Email notifications** for password recovery and claim-resolution updates.
 
-### Backend
-- **Flask**: RESTful API framework
-- **MySQL**: Database for storing users, items, claims, notifications, and categories
-- **bcrypt**: Password hashing
-- **JWT**: Token-based authentication
-- **Flask-CORS**: Cross-origin resource sharing
-- **python-dotenv**: Environment variable management
+## Tech stack
 
-### Frontend
-- **Flet**: Python-based UI framework for web applications
-- **Requests**: HTTP client for API communication
+| Layer | Technologies |
+|---|---|
+| Frontend | Python, Flet, Requests |
+| Backend | Python, Flask, Flask-CORS |
+| Database | MySQL, mysql-connector-python |
+| Authentication | PyJWT, bcrypt |
+| Configuration | python-dotenv |
+| Notifications | SMTP email |
 
-## Quick Start
+## How it works
 
-### Steps to Run the Project
+```text
+            Flet Web Interface
+                    |
+                    | HTTP / JSON
+                    v
+              Flask REST API
+                    |
+          +---------+----------+
+          |         |          |
+       Auth     Item & Claim  Admin
+       Routes     Routes     Routes
+          |         |          |
+          +---------+----------+
+                    |
+                  MySQL
+                    |
+             Email Notifications
+```
 
-- [x] Create MySQL database 'back2u_db' and execute schema.sql to set up tables.
-- [x] Activate backend venv and run Flask server (python server.py in backend directory).
-- [ ] Activate frontend venv and run Flet app (python main.py in frontend directory).
+The frontend communicates with the backend through the API client. The backend handles authentication, item and claim workflows, category management, and database operations.
 
-### Notes
-- Assumes MySQL Server is installed and running on localhost.
-- Assumes backend/.env is configured with MYSQL_USER, MYSQL_PASSWORD, etc.
-- Virtual environments (venv) already exist in backend and frontend.
-- After backend runs, it should be accessible at http://localhost:5000.
-- Frontend will open in browser and connect to backend API.
-
-## Installation
+## Getting started
 
 ### Prerequisites
-- Python 3.8+
-- MySQL Server
+
+- Python installed
+- MySQL Server running locally
 - Git
 
-### Backend Setup
+### 1. Clone the repository
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd back2u-python-mysql
-   ```
-
-2. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-
-3. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Set up environment variables:
-   Create a `.env` file in the backend directory with:
-   ```
-   SECRET_KEY=your-secret-key-here
-   MYSQL_HOST=localhost
-   MYSQL_USER=your-mysql-username
-   MYSQL_PASSWORD=your-mysql-password
-   MYSQL_DB=back2u_db
-   EMAIL_USER=your-email@example.com
-   EMAIL_PASSWORD=your-email-password
-   ```
-
-6. Ensure MySQL is running and create the database:
-   ```sql
-   CREATE DATABASE back2u_db;
-   ```
-
-7. Run the backend server:
-   ```bash
-   python server.py
-   ```
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd ../frontend
-   ```
-
-2. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Run the frontend application:
-   ```bash
-   python main.py
-   ```
-
-The application will open in your default web browser.
-
-## Usage
-
-### For Users
-1. **Sign Up/Login**: Create an account or log in to access the system
-2. **Browse Items**: View reported lost and found items on the home page
-3. **Report Items**: Use the "Report Item" feature to submit lost or found items
-4. **Claim Items**: If you find an item that belongs to you, submit a claim
-
-### For Administrators
-1. **Login as Admin**: Use admin credentials to access the admin dashboard
-2. **Manage Claims**: Review submitted claims and verify ownership
-3. **Resolve Cases**: Mark claims as resolved and send notifications to users
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/signup` - User registration
-- `POST /api/auth/login` - User login
-
-### Items
-- `GET /api/items` - Get items (supports `status`, `search`, and `include_resolved` filters)
-- `POST /api/items` - Report a new item (authenticated)
-- `POST /api/items/<id>/claim` - Submit a claim for an item (authenticated)
-
-### Categories
-- `GET /api/categories` - List all categories
-
-### Admin
-- `GET /api/admin/claims/pending` - Get all pending claims (admin only)
-- `POST /api/admin/claims/resolve` - Approve or reject a claim (admin only)
-- `GET /api/admin/categories` - List categories (admin only)
-- `POST /api/admin/categories` - Create a new category (admin only)
-- `PUT /api/admin/categories/<id>` - Update category name (admin only)
-- `DELETE /api/admin/categories/<id>` - Delete category and associated items (admin only)
-
-## Project Structure
-
+```bash
+git clone https://github.com/Darshangowdac2005/Back2U.git
+cd Back2U
 ```
-back2u-python-mysql/
+
+### 2. Configure and start the backend
+
+Open a terminal:
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create your local environment file:
+
+**Windows PowerShell**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and enter your MySQL credentials. The application creates the `back2u` database and required tables during backend startup, so the configured MySQL user needs permission to create the database if it does not already exist.
+
+Start the API:
+
+```bash
+python server.py
+```
+
+The Flask API runs at `http://127.0.0.1:5000`.
+
+### 3. Start the frontend
+
+Open a second terminal from the repository root:
+
+```bash
+cd frontend
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+Install the frontend dependencies and launch the application:
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+The Flet interface opens in your browser at `http://localhost:8550`.
+
+By default, the frontend connects to `http://127.0.0.1:5000/api`. To use a different backend URL, set the `API_BASE_URL` environment variable before launching the frontend.
+
+## Environment variables
+
+The backend reads its settings from `backend/.env`.
+
+| Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | Secret used to sign JWTs. Set a strong, private value. |
+| `MYSQL_HOST` | MySQL host, usually `localhost`. |
+| `MYSQL_USER` | MySQL username. |
+| `MYSQL_PASSWORD` | MySQL password. |
+| `MYSQL_DB` | Database name. Use `back2u`. |
+| `EMAIL_SENDER` | Sender address used for outgoing email. |
+| `EMAIL_HOST` | SMTP server hostname. |
+| `EMAIL_USER` | SMTP login username. |
+| `EMAIL_PASS` | SMTP login password or app password. |
+| `EMAIL_PORT` | SMTP port; defaults to `587`. |
+
+The email settings are optional for local exploration. Email delivery requires valid SMTP configuration. Never commit your real `.env` file or credentials.
+
+## API overview
+
+All API routes are served by the Flask backend on port `5000`.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/api/auth/signup` | Register an account |
+| `POST` | `/api/auth/login` | Log in and receive a JWT |
+| `POST` | `/api/auth/forgot-password` | Request a password-reset OTP |
+| `POST` | `/api/auth/reset-password` | Reset a password using an OTP |
+| `GET` | `/api/items` | Browse items; supports status and search filters |
+| `POST` | `/api/items` | Report a lost or found item |
+| `POST` | `/api/items/{item_id}/claim` | Submit an item claim |
+| `GET` | `/api/categories` | List available categories |
+| `GET` | `/api/admin/claims/pending` | View pending claims (admin) |
+| `POST` | `/api/admin/claims/resolve` | Approve or reject a claim (admin) |
+| `GET` | `/api/admin/categories` | List categories (admin) |
+| `POST` | `/api/admin/categories` | Create a category (admin) |
+| `PUT` | `/api/admin/categories/{category_id}` | Update a category (admin) |
+| `DELETE` | `/api/admin/categories/{category_id}` | Delete a category (admin) |
+
+The API also exposes `GET /` as a simple backend status response.
+
+## Project structure
+
+```text
+Back2U/
 ├── backend/
-│   ├── config/
-│   │   ├── db_connector.py      # MySQL connection & table self-initialization
-│   ├── models/
-│   │   ├── user_model.py        # User data model
-│   │   ├── item_model.py        # Item data model
-│   │   ├── claim_model.py       # Claim data model
-│   │   ├── notification_model.py# Notification data model
-│   │   └── category_model.py    # Category data model
-│   ├── routes/
-│   │   ├── auth_routes.py       # Authentication endpoints
-│   │   ├── item_routes.py       # Item and claim management endpoints
-│   │   ├── category_routes.py   # Public category endpoints
-│   │   └── admin_routes.py      # Admin dashboard & category management
-│   ├── utils/
-│   │   ├── security.py          # Password hashing and JWT decorators
-│   │   └── notification.py      # Email notification logic
-│   ├── server.py                # Flask app entry point
-│   ├── requirements.txt
-│   └── .env
-├── frontend/
-│   ├── views/
-│   │   ├── login_view.py        # Login UI
-│   │   ├── signup_view.py       # User signup UI
-│   │   ├── home_view.py         # Item listings UI
-│   │   ├── report_item_view.py  # Item reporting UI
-│   │   └── admin_dashboard.py   # Admin dashboard UI
-│   ├── components/
-│   │   ├── navbar.py            # Navigation component with theme toggle
-│   │   └── item_card.py         # Item display component
-│   ├── api_client.py            # API communication layer
-│   │   ├── main.py              # Flet app entry point & routing
+│   ├── config/          # MySQL connection and database setup
+│   ├── models/          # User, item, claim, and notification models
+│   ├── routes/          # Authentication, item, category, and admin APIs
+│   ├── utils/           # Security and notification helpers
+│   ├── server.py        # Flask application entry point
 │   └── requirements.txt
-├── schema.sql                   # Database schema reference
-├── TODO.md                      # Testing and remaining tasks
+├── frontend/
+│   ├── components/      # Reusable Flet UI components
+│   ├── views/           # Login, signup, listings, reporting, and admin views
+│   ├── api_client.py    # HTTP client for the Flask API
+│   ├── main.py          # Flet application entry point
+│   └── requirements.txt
+├── schema.sql           # Reference database schema
 └── README.md
 ```
 
-## Contributing
+## Notes
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+- The project is designed to run locally with a MySQL instance and two Python environments (backend and frontend).
+- The `backend/.env.example` file contains placeholders; replace them with your own local configuration.
+- The default frontend API URL is intended for local development.
+- Set a strong JWT secret and configure SMTP credentials before using the application outside a local development environment.
 
-## Contact
+---
 
-For questions or support, please contact the development team.
+Built as a software development project by **Darshan Gowda C.**
